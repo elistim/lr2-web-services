@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Верификация · ЛР № 2</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="wrap verification">
+    <a href="/">← К прайс-листу</a>
+    <div class="top"><h1>Верификация</h1></div>
+    <div class="paper">
+      <strong>ТУСУР · Лабораторная работа № 2 · Вариант 9</strong>
+      <p>Услуги парикмахерских</p>
+      {% if token %}
+      <p>Token: <code>{{ token }}</code></p>
+      {% else %}
+      <p>Токен для ЛР № 2 ещё не задан.</p>
+      {% endif %}
+      <p>Date: <time>{{ today }}</time></p>
+    </div>
+  </main>
+</body>
+</html>

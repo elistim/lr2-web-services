@@ -1,13 +1,26 @@
-"""Учебные маршруты из разделов 3.1 и 3.2."""
+"""Верификация работы и учебные маршруты из разделов 3.1 и 3.2."""
+from datetime import date
+from hashlib import sha256
 from math import isfinite
+from os import getenv
 from random import uniform
 
 from flasgger import Swagger
-from flask import Blueprint, session
+from flask import Blueprint, render_template, session
 from flask_restx import Resource, abort, fields
 
 
 def register(app, api):
+    @app.get("/verify")
+    def verify():
+        token = getenv("VERIFY_TOKEN", "").strip()
+        html = render_template("verify.html", token=token, today=date.today().isoformat())
+        # Для хеша убираем пустые строки и сжимаем пробелы внутри каждой строки.
+        lines = (" ".join(line.split()) for line in html.split("\n"))
+        body = "\n".join(line for line in lines if line)
+        return html, 200, {"X-Verify-Hash": sha256(body.encode("utf-8")).hexdigest(),
+                           "Cache-Control": "no-store", "X-Robots-Tag": "noindex"}
+
     # Раздел 3.1. Flasgger извлекает описание из строк документации.
     app.config["SWAGGER"] = {"auth": {}}
     Swagger(app, template={"info": {"title": "Примеры 3.1", "version": "1.0"}})

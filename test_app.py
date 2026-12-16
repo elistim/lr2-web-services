@@ -1,3 +1,7 @@
+import re
+from datetime import date
+from hashlib import sha256
+
 import pytest
 from app import app
 
@@ -9,6 +13,25 @@ example = dict(name="Полировка волос", category="Уход",
 @pytest.fixture
 def client():
     return app.test_client()
+
+
+def test_verify(client, monkeypatch):
+    monkeypatch.delenv("VERIFY_TOKEN", raising=False)
+    assert 'href="/verify"' in client.get("/").text
+    empty = client.get("/verify?token=ignored")
+    assert "ещё не задан" in empty.text and "ignored" not in empty.text
+    monkeypatch.setenv("VERIFY_TOKEN", "  TEST-ONLY-2  ")
+    ready = client.get("/verify")
+    assert "Token: <code>TEST-ONLY-2</code>" in ready.text
+    assert "ещё не задан" not in ready.text
+    assert ready.headers["X-Verify-Hash"] != empty.headers["X-Verify-Hash"]
+    for response in (empty, ready):
+        assert response.status_code == 200 and response.cache_control.no_store
+        assert f"Date: <time>{date.today().isoformat()}</time>" in response.text
+        lines = [re.sub(r"\s+", " ", s.strip()) for s in response.text.splitlines() if s.strip()]
+        assert response.headers["X-Verify-Hash"] == sha256("\n".join(lines).encode()).hexdigest()
+    monkeypatch.setenv("VERIFY_TOKEN", "<b>test</b>")
+    assert "&lt;b&gt;test&lt;/b&gt;" in client.get("/verify").text
 
 
 @pytest.mark.parametrize("field", ["id", *example])
