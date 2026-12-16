@@ -1,0 +1,37 @@
+:root {
+    font-family: Arial, sans-serif;
+    color: #20242a;
+    background: #f3f5f7;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.container {
+    width: min(1180px, 94vw);
+    margin: 36px auto 60px;
+}
+
+.captcha-container {
+    max-width: 760px;
+}
+
+.card code {
+    font: 1rem Consolas, monospace;
+    overflow-wrap: anywhere;
+}
+
+header { margin-bottom: 24px; }
+h1 { margin-bottom: 8px; }
+header p { margin-top: 0; color: #5d6672; }
+
+.card {
+    background: #fff;
+    border: 1px solid #d8dde3;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 18px 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .05);
+}
+
+.blue { border-left: 5px solid #1565c0; }

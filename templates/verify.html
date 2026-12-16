@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Верификация · ЛР № 2</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <title>Verification | TUSUR</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='verify.css') }}">
 </head>
 <body>
-  <main class="wrap verification">
-    <a href="/">← К прайс-листу</a>
-    <div class="top"><h1>Верификация</h1></div>
-    <div class="paper">
-      <strong>ТУСУР · Лабораторная работа № 2 · Вариант 9</strong>
-      <p>Услуги парикмахерских</p>
-      {% if token %}
+  <main class="container captcha-container">
+    <header>
+      <h1>Verification</h1>
+      <p lang="ru">ТУСУР · Лабораторная работа № 2 · Вариант 9</p>
+    </header>
+    <section class="card blue">
+      {% if token -%}
       <p>Token: <code>{{ token }}</code></p>
-      {% else %}
-      <p>Токен для ЛР № 2 ещё не задан.</p>
-      {% endif %}
+      {% else -%}
+      <p>Token: <span lang="ru">ещё не задан</span></p>
+      {% endif -%}
       <p>Date: <time>{{ today }}</time></p>
-    </div>
+    </section>
   </main>
 </body>
 </html>

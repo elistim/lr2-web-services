@@ -2,10 +2,6 @@
 :root{--ink:#153e36;--dim:#546965;--line:#d7dfd9;--paper:#fffefa}
 body{margin:0;background:#f6f5ef;color:var(--ink);font:16px Arial,sans-serif}
 .wrap{width:min(1110px,92%);margin:auto}
-.verification{max-width:640px;padding:48px 0}
-.verification .paper{padding:26px;overflow-wrap:anywhere}
-.verification p:last-child{margin-bottom:0}
-.verification code{color:var(--ink);font-size:16px}
 header{border-bottom:1px solid var(--line);background:var(--paper)}
 header .wrap,.top,footer,.actions,.logo,nav{display:flex;align-items:center;justify-content:space-between}
 .logo{font:bold 30px Georgia,serif;gap:10px;letter-spacing:-1px}
