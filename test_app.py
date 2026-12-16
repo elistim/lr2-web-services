@@ -20,8 +20,9 @@ def test_verify(client, monkeypatch):
     assert 'href="/verify"' in client.get("/").text
     empty = client.get("/verify?token=ignored")
     assert "ещё не задан" in empty.text and "ignored" not in empty.text
-    assert '<h1>Verification</h1>' in empty.text and '№ 2 · Вариант 9' in empty.text
-    assert '/static/verify.css' in empty.text and client.get('/static/verify.css').status_code == 200
+    assert '<h1>Верификация</h1>' in empty.text and '№ 2 · Вариант 9' in empty.text
+    assert 'href="/">← К прайс-листу' in empty.text
+    assert '/static/style.css' in empty.text and '.verification' in client.get('/static/style.css').text
     monkeypatch.setenv("VERIFY_TOKEN", "  TEST-ONLY-2  ")
     ready = client.get("/verify")
     assert "Token: <code>TEST-ONLY-2</code>" in ready.text
